@@ -1,0 +1,9 @@
+{
+  "summary": {
+    "en-US": "Opens each domain in the container you assign it to, and removes the cookies no container is set to keep."
+  },
+  "categories": ["privacy-security"],
+  "version": {
+    "license": "GPL-3.0-only"
+  }
+}

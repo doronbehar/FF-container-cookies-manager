@@ -1,0 +1,351 @@
+/*
+ * Container Cookies Manager - container assignment and cookie cleanup for Firefox
+ * Copyright (C) 2026 Container Cookies Manager contributors
+ * Licensed under version 3 of the GNU General Public License; see LICENSE.
+ */
+
+/* System colours give the page Firefox's own look in both themes with no bundled framework.
+   FF-Auto-Containers also links chrome://global/skin/in-content/common.css for its form
+   controls; that resource is blocked for Manifest V3 extension pages (a fetch of it fails with
+   a NetworkError and nothing from it reaches the page), so the controls are styled here. */
+
+:root {
+  --ccm-gap: 1rem;
+  --ccm-border: color-mix(in srgb, CanvasText 20%, Canvas);
+  --ccm-subtle: color-mix(in srgb, CanvasText 60%, Canvas);
+}
+
+body {
+  margin: 0;
+  background: Canvas;
+  color: CanvasText;
+  /* The shorthand carries the system UI font, so the size follows it */
+  font: message-box;
+  font-size: 1rem;
+}
+
+/* Form controls ---------------------------------------------------------- */
+
+button,
+select,
+textarea,
+input[type='text'],
+input[type='number'] {
+  font: inherit;
+  color: CanvasText;
+  border: 1px solid var(--ccm-border);
+  border-radius: 4px;
+  padding: 0.3rem 0.5rem;
+}
+
+button {
+  padding: 0.3rem 0.7rem;
+  background: color-mix(in srgb, CanvasText 7%, Canvas);
+}
+
+button:hover:not(:disabled) {
+  background: color-mix(in srgb, CanvasText 14%, Canvas);
+}
+
+button:disabled {
+  opacity: 0.55;
+}
+
+select,
+textarea,
+input[type='text'],
+input[type='number'] {
+  background: Field;
+  color: FieldText;
+}
+
+input[type='checkbox'] {
+  accent-color: AccentColor;
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 2px solid AccentColor;
+  outline-offset: 1px;
+}
+
+.layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 2rem;
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: var(--ccm-gap);
+}
+
+/* Sidebar ---------------------------------------------------------------- */
+
+.menu {
+  position: sticky;
+  top: var(--ccm-gap);
+  flex: 0 0 13rem;
+}
+
+.menu-title {
+  font-size: 1.1rem;
+  margin: 0 0 1rem;
+}
+
+.menu-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.menu-link {
+  display: block;
+  padding: 0.5rem 0.75rem;
+  border-radius: 4px;
+  color: CanvasText;
+  text-decoration: none;
+}
+
+.menu-link:hover {
+  background: color-mix(in srgb, CanvasText 8%, Canvas);
+}
+
+.menu-link[aria-current='page'] {
+  background: AccentColor;
+  color: AccentColorText;
+}
+
+.menu-version {
+  margin-top: 1.5rem;
+  color: var(--ccm-subtle);
+  font-size: 0.85em;
+}
+
+/* Content ---------------------------------------------------------------- */
+
+.content {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.tab[hidden] {
+  display: none;
+}
+
+h2 {
+  margin-top: 0;
+}
+
+fieldset {
+  border: 1px solid var(--ccm-border);
+  border-radius: 4px;
+  margin: 0 0 var(--ccm-gap);
+  padding: 0.75rem 1rem 1rem;
+}
+
+legend {
+  font-weight: 600;
+  padding: 0 0.35rem;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.4rem 0;
+}
+
+.row input[type='number'] {
+  width: 7rem;
+}
+
+.subtle {
+  color: var(--ccm-subtle);
+  font-size: 0.9em;
+}
+
+.facts {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.example,
+.result {
+  background: color-mix(in srgb, CanvasText 6%, Canvas);
+  border-radius: 4px;
+  padding: 0.75rem;
+  overflow-x: auto;
+  white-space: pre-line;
+  font-family: monospace;
+}
+
+.result:empty {
+  display: none;
+}
+
+/* Banners ---------------------------------------------------------------- */
+
+.banner {
+  margin: 0 0 var(--ccm-gap);
+  padding: 0.75rem 1rem;
+  border-radius: 4px;
+  border-inline-start: 4px solid;
+}
+
+.banner[hidden] {
+  display: none;
+}
+
+.banner-error {
+  border-color: #d70022;
+  background: color-mix(in srgb, #d70022 12%, Canvas);
+}
+
+.banner-warning {
+  border-color: #a47f00;
+  background: color-mix(in srgb, #a47f00 12%, Canvas);
+}
+
+.banner p {
+  margin: 0.4rem 0;
+}
+
+.error-text {
+  color: #d70022;
+}
+
+.error-text[hidden] {
+  display: none;
+}
+
+/* Container editor -------------------------------------------------------- */
+
+.container-card {
+  border: 1px solid var(--ccm-border);
+  border-radius: 4px;
+  margin-bottom: var(--ccm-gap);
+  padding: 0.75rem 1rem 1rem;
+}
+
+.container-card.is-missing {
+  border-color: #a47f00;
+}
+
+.container-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.5rem;
+}
+
+.container-name {
+  font-weight: 600;
+  font-size: 1.05em;
+  margin: 0;
+  flex: 1 1 auto;
+}
+
+.container-count {
+  color: var(--ccm-subtle);
+  font-size: 0.85em;
+  font-weight: normal;
+}
+
+.container-card textarea {
+  width: 100%;
+  min-height: 7rem;
+  font-family: monospace;
+  font-size: 0.95em;
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+.save-state {
+  min-height: 1.2em;
+  font-size: 0.85em;
+  color: var(--ccm-subtle);
+}
+
+.save-state.is-error {
+  color: #d70022;
+}
+
+/* Help table -------------------------------------------------------------- */
+
+.help {
+  margin-bottom: var(--ccm-gap);
+}
+
+.syntax {
+  border-collapse: collapse;
+  margin-top: 0.5rem;
+}
+
+.syntax td {
+  padding: 0.2rem 0.75rem 0.2rem 0;
+  vertical-align: top;
+}
+
+.syntax td:first-child {
+  white-space: nowrap;
+}
+
+/* Hop tracker ------------------------------------------------------------- */
+
+.hop-list {
+  list-style: none;
+  margin: 0.5rem 0;
+  padding: 0;
+  max-height: 24rem;
+  overflow-y: auto;
+}
+
+.hop-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.3rem 0;
+  border-bottom: 1px solid var(--ccm-border);
+  font-family: monospace;
+  font-size: 0.9em;
+}
+
+.hop-list li:last-child {
+  border-bottom: none;
+}
+
+.hop-text {
+  flex: 1 1 auto;
+}
+
+dialog {
+  max-width: 44rem;
+  border: 1px solid var(--ccm-border);
+  border-radius: 6px;
+  background: Canvas;
+  color: CanvasText;
+}
+
+dialog::backdrop {
+  background: rgb(0 0 0 / 40%);
+}
+
+/* Where containers come from --------------------------------------------- */
+
+/* It opens the tab, so the divider goes below it, separating it from the lists */
+.container-source {
+  border-bottom: 1px solid var(--ccm-border);
+  margin-bottom: var(--ccm-gap);
+  padding-bottom: 0.5rem;
+}
+
+.container-source h3 {
+  margin-top: 0;
+}
+
+.container-source code {
+  background: color-mix(in srgb, CanvasText 8%, Canvas);
+  border-radius: 3px;
+  padding: 0.15rem 0.4rem;
+  user-select: all;
+}

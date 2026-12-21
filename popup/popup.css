@@ -1,0 +1,246 @@
+/*
+ * Container Cookies Manager - container assignment and cookie cleanup for Firefox
+ * Copyright (C) 2026 Container Cookies Manager contributors
+ * Licensed under version 3 of the GNU General Public License; see LICENSE.
+ */
+
+:root {
+  --ccm-border: color-mix(in srgb, CanvasText 20%, Canvas);
+  --ccm-subtle: color-mix(in srgb, CanvasText 60%, Canvas);
+}
+
+body {
+  margin: 0;
+  padding: 0.75rem;
+  min-width: 24rem;
+  max-width: 28rem;
+  background: Canvas;
+  color: CanvasText;
+  font: message-box;
+  font-size: 1rem;
+}
+
+.titlebar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.title {
+  font-weight: 600;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* Settings sits up here with the version, where it costs no vertical space */
+.icon-button {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.15rem 0.4rem;
+  font-size: 0.85em;
+  flex: 0 0 auto;
+}
+
+.icon {
+  width: 1em;
+  height: 1em;
+  flex: 0 0 auto;
+}
+
+.version,
+.subtle {
+  color: var(--ccm-subtle);
+  font-size: 0.85em;
+}
+
+h2 {
+  font-size: 0.95em;
+  margin: 0.75rem 0 0.35rem;
+}
+
+.notice {
+  padding: 0.5rem 0.6rem;
+  border-radius: 4px;
+  border-inline-start: 4px solid;
+  margin-bottom: 0.5rem;
+  font-size: 0.9em;
+}
+
+.notice[hidden] {
+  display: none;
+}
+
+.notice-error {
+  border-color: #d70022;
+  background: color-mix(in srgb, #d70022 12%, Canvas);
+}
+
+.notice-warning {
+  border-color: #a47f00;
+  background: color-mix(in srgb, #a47f00 12%, Canvas);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.5rem;
+}
+
+.actions-label {
+  font-size: 0.9em;
+  color: var(--ccm-subtle);
+}
+
+#cleanResult:empty {
+  display: none;
+}
+
+/* The two switches ------------------------------------------------------- */
+
+.switches {
+  display: flex;
+  gap: 0.35rem;
+  margin-bottom: 0.5rem;
+}
+
+.switches button {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem;
+  flex: 1 1 0;
+  border: 1px solid var(--ccm-border);
+  border-radius: 4px;
+  background: color-mix(in srgb, AccentColor 14%, Canvas);
+  color: CanvasText;
+}
+
+.switches button.is-off {
+  background: color-mix(in srgb, CanvasText 8%, Canvas);
+}
+
+.switch-state {
+  font-size: 0.85em;
+  font-weight: 600;
+  color: AccentColor;
+}
+
+.switches button.is-off .switch-state {
+  color: var(--ccm-subtle);
+  font-weight: normal;
+}
+
+button {
+  font: inherit;
+  padding: 0.3rem 0.6rem;
+}
+
+.site {
+  border: 1px solid var(--ccm-border);
+  border-radius: 4px;
+  padding: 0.6rem;
+}
+
+.site-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.favicon {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+}
+
+.favicon:not([src]),
+.favicon[src=''] {
+  visibility: hidden;
+}
+
+.site-names {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.hostname {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.site-facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.15rem 0.75rem;
+  margin: 0.5rem 0;
+  font-size: 0.9em;
+}
+
+.site-facts dt {
+  color: var(--ccm-subtle);
+}
+
+.site-facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.assign-row {
+  display: flex;
+  gap: 0.35rem;
+  align-items: center;
+}
+
+.assign-row select {
+  font: inherit;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.related-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 11rem;
+  overflow-y: auto;
+  font-size: 0.9em;
+}
+
+.related-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.15rem 0;
+}
+
+.related-list code {
+  overflow-wrap: anywhere;
+}
+
+.related-list button {
+  padding: 0 0.4rem;
+  flex: 0 0 auto;
+}
+
+.reload-offer {
+  margin-top: 0.25rem;
+}
+
+.rule-label {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.rule-container {
+  color: var(--ccm-subtle);
+  font-size: 0.85em;
+  white-space: nowrap;
+}

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<!--
+  Container Cookies Manager - container assignment and cookie cleanup for Firefox
+  Copyright (C) 2026 Container Cookies Manager contributors
+
+  The layout follows Cookie AutoDelete's popup, copyright (c) 2017-2022 Kenny Do and CAD Team,
+  licensed under MIT; see LICENSE.Cookie-AutoDelete.  The whitelist and greylist buttons are
+  replaced by a container chooser.  Relicensed as part of this combined work under the GNU
+  General Public License, version 3; see LICENSE.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Container Cookies Manager</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="titlebar">
+      <span class="title">Container Cookies Manager</span>
+      <span id="version" class="version"></span>
+      <button id="openSettings" type="button" class="icon-button" title="Open the settings page">
+        <svg class="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+          <path
+            fill="currentColor"
+            d="M8 10.5A2.5 2.5 0 1 1 8 5.5a2.5 2.5 0 0 1 0 5Zm0-1.2a1.3 1.3 0 1 0 0-2.6 1.3 1.3 0 0 0 0 2.6Z"
+          />
+          <path
+            fill="currentColor"
+            d="m6.9 1 -.2 1.5a5.6 5.6 0 0 0-1 .6L4.3 2.5 2.5 4.3l.6 1.4a5.6 5.6 0 0 0-.6 1L1 6.9v2.2l1.5.2c.15.36.35.7.6 1l-.6 1.4 1.8 1.8 1.4-.6c.3.25.64.45 1 .6l.2 1.5h2.2l.2-1.5c.36-.15.7-.35 1-.6l1.4.6 1.8-1.8-.6-1.4c.25-.3.45-.64.6-1l1.5-.2V6.9l-1.5-.2a5.6 5.6 0 0 0-.6-1l.6-1.4-1.8-1.8-1.4.6a5.6 5.6 0 0 0-1-.6L9.1 1Zm1.1 2.2a4.8 4.8 0 1 1 0 9.6 4.8 4.8 0 0 1 0-9.6Z"
+          />
+        </svg>
+        <span class="icon-button-label">Settings</span>
+      </button>
+    </header>
+
+    <div id="inertNotice" class="notice notice-error" hidden></div>
+    <div id="stateNotice" class="notice notice-warning" hidden></div>
+
+    <div class="switches">
+      <button id="toggleAssignment" type="button" aria-pressed="true">
+        <span class="switch-label">Assignment</span>
+        <span id="assignmentState" class="switch-state"></span>
+      </button>
+      <button id="toggleCleanup" type="button" aria-pressed="true">
+        <span class="switch-label">Cleanup</span>
+        <span id="cleanupState" class="switch-state"></span>
+      </button>
+    </div>
+
+    <div class="actions">
+      <span class="actions-label">Clear cookies manually:</span>
+      <button
+        id="cleanAll"
+        type="button"
+        title="Remove every cookie no container keeps, the sites you have open included"
+      >
+        All
+      </button>
+      <button
+        id="cleanExcludingOpenTabs"
+        type="button"
+        title="Leave alone any site that still has a tab open in the same container"
+      >
+        excluding open tabs
+      </button>
+      <span id="cleanResult" class="subtle"></span>
+    </div>
+
+    <section class="site">
+      <div class="site-head">
+        <img id="favicon" class="favicon" alt="" />
+        <div class="site-names">
+          <span id="hostname" class="hostname"></span>
+          <span id="cookieCount" class="subtle"></span>
+        </div>
+      </div>
+
+      <dl class="site-facts">
+        <dt>Current container</dt>
+        <dd id="currentContainer"></dd>
+        <dt>Applied rule</dt>
+        <dd id="appliedRule"></dd>
+        <dt>Cookies</dt>
+        <dd id="cookieState"></dd>
+      </dl>
+
+      <button id="cleanThisSite" type="button" title="Remove every cookie this site has here">
+        Clean cookies for this site
+      </button>
+    </section>
+
+    <section id="assign" class="assign">
+      <h2>Open this site in</h2>
+      <div class="assign-row">
+        <select id="patternChoice" aria-label="Which addresses the rule covers"></select>
+        <select id="containerChoice" aria-label="Which container to open them in"></select>
+        <button id="addRule" type="button">Add</button>
+      </div>
+      <p id="assignResult" class="subtle"></p>
+    </section>
+
+    <section id="relatedSection" class="related">
+      <h2 id="relatedTitle">Rules for this container</h2>
+      <ul id="relatedRules" class="related-list"></ul>
+    </section>
+
+    <p id="noHost" class="subtle" hidden>This page has no site to assign.</p>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

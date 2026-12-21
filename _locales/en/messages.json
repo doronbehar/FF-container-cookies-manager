@@ -1,0 +1,248 @@
+{
+  "extensionName": {
+    "message": "Container Cookies Manager",
+    "description": "Name of the extension."
+  },
+  "extensionDescription": {
+    "message": "Opens domains in the container you assign them to, and cleans cookies outside the containers that keep them.",
+    "description": "Description of the extension."
+  },
+  "tabWelcome": {
+    "message": "Welcome"
+  },
+  "tabSettings": {
+    "message": "Settings"
+  },
+  "tabContainers": {
+    "message": "Containers"
+  },
+  "tabTools": {
+    "message": "Tools"
+  },
+  "tabAbout": {
+    "message": "About"
+  },
+  "settingGroupAutoClean": {
+    "message": "Automatic Cleaning Options"
+  },
+  "activeMode": {
+    "message": "Enable Automatic Cleaning"
+  },
+  "delayBeforeClean": {
+    "message": "second(s) Delay Before Automatic Cleaning"
+  },
+  "discardedCleanup": {
+    "message": "Enable Cleanup for Discarded/Unloaded Tabs"
+  },
+  "domainChangeCleanup": {
+    "message": "Enable Cleanup on Domain Change"
+  },
+  "cleanCookiesFromOpenTabsOnStartup": {
+    "message": "Clean Cookies from Open Tabs on Startup"
+  },
+  "cleanExpiredCookies": {
+    "message": "Clean All Expired Cookies"
+  },
+  "settingGroupAssignment": {
+    "message": "Container Assignment"
+  },
+  "paused": {
+    "message": "Pause container assignment"
+  },
+  "isolateBySite": {
+    "message": "Treat a domain and all its subdomains as one site"
+  },
+  "settingGroupExtension": {
+    "message": "Extension Options"
+  },
+  "showNumOfCookiesInIcon": {
+    "message": "Show Number of Cookies for that Domain over the Icon"
+  },
+  "keepDefaultIcon": {
+    "message": "Keep Default Icons on all list types"
+  },
+  "showNotificationAfterCleanup": {
+    "message": "Show Notification After Automatic Cleanup"
+  },
+  "manualNotifications": {
+    "message": "Show Notification from Manual Cleanups"
+  },
+  "notificationOnScreen": {
+    "message": "second(s) Duration for Notifications"
+  },
+  "sizePopup": {
+    "message": "Size of Popup (in px)"
+  },
+  "sizeSetting": {
+    "message": "Size of Setting Pages (in px)"
+  },
+  "contextMenus": {
+    "message": "Enable Context Menus (Right-Click Menu)"
+  },
+  "debugMode": {
+    "message": "Enable Debug Mode (Additional Console Outputs)"
+  },
+  "keepCookies": {
+    "message": "Keep all cookies in this container"
+  },
+  "domainsLabel": {
+    "message": "Domains, one pattern per line"
+  },
+  "removeContainer": {
+    "message": "Clear rules"
+  },
+  "defaultContainerName": {
+    "message": "Default (no container)"
+  },
+  "defaultContainerNote": {
+    "message": "Domains listed here stay outside every container, and this list is a keep-list: cookies are kept for these domains and cleaned for every other site outside a container. To stop keeping one, take it off the list."
+  },
+  "containerMissingWarning": {
+    "message": "This container is in the configuration but no longer exists in Firefox. It will be created again when a rule for it matches.",
+    "description": "Shown on a configured container Firefox does not have."
+  },
+  "containerUnconfigured": {
+    "message": "No rules yet, so nothing opens here and the cookies of anything that does are cleaned."
+  },
+  "duplicateNamesTitle": {
+    "message": "Container Cookies Manager has stood down"
+  },
+  "duplicateNamesBody": {
+    "message": "More than one container is named $NAMES$. A rule naming it cannot be resolved to one cookie jar, so no tabs are being moved and no cookies cleaned. Rename or remove the duplicate to resume.",
+    "placeholders": {
+      "names": {
+        "content": "$1"
+      }
+    }
+  },
+  "ruleTester": {
+    "message": "Rule Tester"
+  },
+  "ruleTesterPlaceholder": {
+    "message": "https://example.com/page"
+  },
+  "ruleTesterButton": {
+    "message": "Test"
+  },
+  "ruleTesterPrompt": {
+    "message": "Enter a web address, e.g. https://example.com/page"
+  },
+  "hopTracker": {
+    "message": "Domain Hop Tracker"
+  },
+  "hopTrackerStart": {
+    "message": "Start Tracker"
+  },
+  "hopTrackerStop": {
+    "message": "Stop Tracker"
+  },
+  "hopTrackerTitle": {
+    "message": "Domain hop recording results"
+  },
+  "hopTrackerIntro": {
+    "message": "Add any intermediary domains a login or payment flow needs to the same container as the site that needs them."
+  },
+  "hopTrackerEmpty": {
+    "message": "No domain hops were recorded during this session."
+  },
+  "hopTrackerCopy": {
+    "message": "Copy as text"
+  },
+  "hopTrackerCopied": {
+    "message": "Copied"
+  },
+  "hopTrackerClose": {
+    "message": "Close"
+  },
+  "hopTrackerAdd": {
+    "message": "Add $DOMAIN$ to $CONTAINER$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      },
+      "container": {
+        "content": "$2"
+      }
+    }
+  },
+  "hopTrackerAdded": {
+    "message": "Added"
+  },
+  "popupCleanNow": {
+    "message": "Clear cookies manually:"
+  },
+  "popupCleanIgnoringOpenTabs": {
+    "message": "All"
+  },
+  "popupCleanThisSite": {
+    "message": "Clean cookies for this site"
+  },
+  "popupSettings": {
+    "message": "Settings"
+  },
+  "popupCurrentContainer": {
+    "message": "Current container"
+  },
+  "popupAppliedRule": {
+    "message": "Applied rule"
+  },
+  "popupNoRule": {
+    "message": "No rule: opens in the default container"
+  },
+  "popupCookiesKept": {
+    "message": "Cookies are kept here"
+  },
+  "popupCookiesCleaned": {
+    "message": "Cookies are cleaned here"
+  },
+  "popupAssignTo": {
+    "message": "Open this site in"
+  },
+  "popupAssignAdd": {
+    "message": "Add"
+  },
+  "popupRelatedRules": {
+    "message": "Rules for this container"
+  },
+  "popupNoHost": {
+    "message": "This page has no site to assign."
+  },
+  "grantPermissionTitle": {
+    "message": "Access to websites is needed"
+  },
+  "grantPermissionBody": {
+    "message": "Firefox asks for site access separately under Manifest V3. Until it is granted, tabs cannot be moved into containers and cookies cannot be cleaned."
+  },
+  "grantPermissionButton": {
+    "message": "Grant access to all sites"
+  },
+  "grantPermissionGranted": {
+    "message": "Access granted."
+  },
+  "syncSourceSync": {
+    "message": "Settings are stored in your Firefox Account sync storage."
+  },
+  "syncSourceMirror": {
+    "message": "Settings were loaded from the local copy; sync storage is empty."
+  },
+  "syncSourceEmpty": {
+    "message": "No settings stored yet."
+  },
+  "syncUsage": {
+    "message": "$USED$ of $TOTAL$ bytes used, across $ITEMS$ sync items.",
+    "placeholders": {
+      "used": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      },
+      "items": {
+        "content": "$3"
+      }
+    }
+  },
+  "popupCleanExcludingOpenTabs": {
+    "message": "excluding open tabs"
+  }
+}

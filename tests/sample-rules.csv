@@ -1,0 +1,24 @@
+# A small stand-in for a real FF-Auto-Containers export, in the same "pattern, Container"
+# format, holding the shapes that decide precedence.  The suite uses this so its coverage does
+# not depend on anyone's personal export; the real one is checked too when it is present.
+#
+# The point of interest: *.google.com belongs to Google while a dozen specific Google hosts
+# belong to Gmail, so the most specific pattern has to win.
+*.google.com, Google
+*.youtube.com, Google
+maps.google.com, Google
+docs.google.com, Gmail
+drive.google.com, Gmail
+calendar.google.com, Gmail
+accounts.google.com, Gmail
+*.cloud.google.com, Gmail
+cloud.google.com, Gmail
+amazon.*, Amazon
+*.amazon.com, Amazon
+*.x.com, Twitter
+*.t.co, Twitter
+*.bankleumi.co.il, Finance
+*.ynet.co.il, News
+web.whatsapp.com, WhatsApp Web
+*.tracker.test, Throwaway
+*, #Default

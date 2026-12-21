@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<!--
+  Container Cookies Manager - container assignment and cookie cleanup for Firefox
+  Copyright (C) 2026 Container Cookies Manager contributors
+
+  The page structure follows Cookie AutoDelete's settings page (sidebar plus hash-routed
+  sections), copyright (c) 2017-2022 Kenny Do and CAD Team, licensed under MIT; see
+  LICENSE.Cookie-AutoDelete.  Relicensed as part of this combined work under version 3 of the GNU
+  General Public License; see LICENSE.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Container Cookies Manager</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <div id="inertBanner" class="banner banner-error" hidden>
+      <strong>Container Cookies Manager has stood down.</strong>
+      <span id="inertBannerText"></span>
+    </div>
+
+    <div id="permissionBanner" class="banner banner-warning" hidden>
+      <strong id="permissionTitle">Access to websites is needed</strong>
+      <p id="permissionBody"></p>
+      <button id="permissionButton" type="button"></button>
+    </div>
+
+    <div class="layout">
+      <nav class="menu">
+        <h1 class="menu-title">Container Cookies Manager</h1>
+        <ul class="menu-list">
+          <li><a class="menu-link" href="#tabWelcome" data-tab="tabWelcome">Welcome</a></li>
+          <li><a class="menu-link" href="#tabSettings" data-tab="tabSettings">Settings</a></li>
+          <li><a class="menu-link" href="#tabContainers" data-tab="tabContainers">Containers</a></li>
+          <li><a class="menu-link" href="#tabTools" data-tab="tabTools">Tools</a></li>
+          <li><a class="menu-link" href="#tabAbout" data-tab="tabAbout">About</a></li>
+        </ul>
+        <p class="menu-version">Version <span id="version"></span></p>
+      </nav>
+
+      <main class="content">
+        <!-- ------------------------------------------------------------- -->
+        <section id="tabWelcome" class="tab" hidden>
+          <h2>Welcome</h2>
+          <p>
+            Each container holds a list of domain patterns, and a domain on that list
+            <strong>opens in that container</strong>. A domain on no list opens outside every
+            container.
+          </p>
+          <pre class="example">
+Gmail        keep cookies     mail.google.com, docs.google.com, drive.google.com
+Google       keep cookies     *.google.com, *.youtube.com
+Throwaway    clean cookies    *.tracker.test
+Default      (keep-list)      *.archlinux.org, news.ycombinator.com</pre>
+          <p>
+            The most specific pattern wins, so <code>docs.google.com</code> can go to Gmail
+            while <code>*.google.com</code> goes to Google. Use the
+            <a href="#tabTools" data-tab="tabTools">Rule Tester</a> to check any address
+            against the rules as they stand.
+          </p>
+
+          <h3>Which cookies survive</h3>
+          <p>
+            A <strong>named container is all or nothing</strong>. When it keeps cookies, it
+            keeps <em>every</em> cookie in it, whichever domain set it &mdash; so a service
+            spread over many domains keeps all of its cookies, with no need to list them. When
+            it does not, every cookie in it goes.
+          </p>
+          <p>
+            The <strong>default container</strong> has no container to be all-or-nothing
+            about, so there its list <em>is</em> the keep-list: cookies are kept for the
+            domains on it and cleaned for everything else. That is what keeps ordinary
+            browsing swept, and it is why the default container has no keep-cookies switch.
+          </p>
+          <p class="subtle">
+            In every case, nothing is removed while a tab in that same container still has
+            the site open.
+          </p>
+
+          <h3>Where settings are stored</h3>
+          <p id="syncSource"></p>
+          <p id="syncUsage" class="subtle"></p>
+          <p class="subtle">
+            Firefox syncs container names, colours and icons itself, so this add-on stores
+            only the domain lists, the keep-cookies flag and the settings below.
+          </p>
+
+          <h3>Status</h3>
+          <ul class="facts">
+            <li><span id="statContainers">0</span> containers configured</li>
+            <li><span id="statRules">0</span> domain patterns</li>
+            <li><span id="statFirefoxContainers">0</span> containers in Firefox</li>
+            <li><span id="statKeepList">0</span> domains keeping cookies outside containers</li>
+          </ul>
+        </section>
+
+        <!-- ------------------------------------------------------------- -->
+        <section id="tabSettings" class="tab" hidden>
+          <h2>Settings</h2>
+
+          <fieldset>
+            <legend>Automatic Cleaning Options</legend>
+            <label class="row">
+              <input type="checkbox" data-setting="activeMode" />
+              <span>Enable Automatic Cleaning</span>
+            </label>
+            <label class="row">
+              <input type="number" data-setting="delayBeforeClean" min="1" max="2147483" />
+              <span>second(s) Delay Before Automatic Cleaning</span>
+            </label>
+            <label class="row">
+              <input type="checkbox" data-setting="domainChangeCleanup" />
+              <span>Enable Cleanup on Domain Change</span>
+            </label>
+            <label class="row">
+              <input type="checkbox" data-setting="discardedCleanup" />
+              <span>Enable Cleanup for Discarded/Unloaded Tabs</span>
+            </label>
+            <label class="row">
+              <input type="checkbox" data-setting="cleanCookiesFromOpenTabsOnStartup" />
+              <span>Clean Cookies from Open Tabs on Startup</span>
+            </label>
+            <label class="row">
+              <input type="checkbox" data-setting="cleanExpiredCookies" />
+              <span>Clean All Expired Cookies</span>
+            </label>
+            <p class="subtle">
+              Cleaning runs when a tab closes or changes domain, after the delay above. There
+              is no periodic sweep: a cookie is removed once nothing has it open.
+            </p>
+          </fieldset>
+
+          <fieldset>
+            <legend>Container Assignment</legend>
+            <label class="row">
+              <input type="checkbox" data-setting="paused" />
+              <span>Pause container assignment</span>
+            </label>
+            <label class="row">
+              <input type="checkbox" data-setting="isolateBySite" />
+              <span>Treat a domain and all its subdomains as one site</span>
+            </label>
+            <p class="subtle">
+              A domain with no rule always opens outside every container, so following a link
+              out of a container leaves that container behind.
+            </p>
+          </fieldset>
+
+          <fieldset>
+            <legend>Extension Options</legend>
+            <label class="row">
+              <input type="checkbox" data-setting="showNumOfCookiesInIcon" />
+              <span>Show Number of Cookies for that Domain over the Icon</span>
+            </label>
+            <label class="row">
+              <input type="checkbox" data-setting="showNotificationAfterCleanup" />
+              <span>Show Notification After Automatic Cleanup</span>
+            </label>
+            <label class="row">
+              <input type="checkbox" data-setting="manualNotifications" />
+              <span>Show Notification from Manual Cleanups</span>
+            </label>
+            <label class="row">
+              <input type="number" data-setting="notificationOnScreen" min="1" max="10" />
+              <span>second(s) Duration for Notifications</span>
+            </label>
+            <label class="row">
+              <input type="number" data-setting="sizePopup" min="10" max="24" />
+              <span>Size of Popup (in px)</span>
+            </label>
+            <label class="row">
+              <input type="number" data-setting="sizeSetting" min="10" max="24" />
+              <span>Size of Setting Pages (in px)</span>
+            </label>
+            <label class="row">
+              <input type="checkbox" data-setting="contextMenus" />
+              <span>Enable Context Menus (Right-Click Menu)</span>
+            </label>
+            <label class="row">
+              <input type="checkbox" data-setting="debugMode" />
+              <span>Enable Debug Mode (Additional Console Outputs)</span>
+            </label>
+          </fieldset>
+        </section>
+
+        <!-- ------------------------------------------------------------- -->
+        <section id="tabContainers" class="tab" hidden>
+          <h2>Containers</h2>
+          <div class="container-source">
+            <h3>Adding a container</h3>
+            <p>
+              Containers themselves belong to Firefox, which syncs their names, colours and
+              icons for you. Create or rename one in Firefox's own settings, and it appears
+              here ready for rules:
+            </p>
+            <p class="row">
+              <code id="containerPrefsUrl">about:preferences#containers</code>
+              <button id="copyPrefsUrl" type="button">Copy address</button>
+            </p>
+            <p class="subtle">
+              An extension is not allowed to open Firefox's settings pages, so paste that into
+              the address bar.
+            </p>
+          </div>
+
+          <p class="subtle">
+            One pattern per line. Changes save as you type. Order does not matter: rules are
+            sorted so the most specific one wins.
+          </p>
+
+          <details class="help">
+            <summary>Pattern syntax</summary>
+            <table class="syntax">
+              <tbody>
+                <tr><td><code>*.example.com</code></td><td><code>example.com</code> and every subdomain of it &mdash; usually the one you want</td></tr>
+                <tr><td><code>example.com</code></td><td>that host alone, no subdomains (a <code>www.</code> prefix is ignored)</td></tr>
+                <tr><td><code>example.*</code></td><td><code>example.com</code>, <code>example.de</code>, <code>example.co.uk</code>; not subdomains</td></tr>
+                <tr><td><code>*.example.*</code></td><td>example with any ending, and every subdomain of it</td></tr>
+                <tr><td><code>example.com/path</code></td><td>that path and anything under it</td></tr>
+                <tr><td><code>example.com/watch?v=abc</code></td><td>that path with that query parameter</td></tr>
+                <tr><td><code>*</code></td><td>every domain</td></tr>
+              </tbody>
+            </table>
+            <p class="subtle">
+              A trailing <code>.*</code> stands for the host's public suffix, so it cannot
+              match a host that <em>is</em> one: <code>blogspot.*</code> matches
+              <code>blogspot.co.uk</code> but never <code>blogspot.com</code>.
+            </p>
+            <p class="subtle">
+              Order does not matter. The narrowest pattern wins, so
+              <code>docs.google.com</code> can go to one container while
+              <code>*.google.com</code> goes to another.
+            </p>
+            <p class="subtle">
+              <code>#Ignore</code> is a reserved container name: a rule pointing at it leaves
+              the tab in whichever container it opened.
+            </p>
+          </details>
+
+          <div id="conflictBanner" class="banner banner-warning" hidden></div>
+          <div id="containerList"></div>
+        </section>
+
+        <!-- ------------------------------------------------------------- -->
+        <section id="tabTools" class="tab" hidden>
+          <h3>Rule Tester</h3>
+          <p class="subtle">Check which container an address opens in, against the rules as saved.</p>
+          <div class="row">
+            <input id="ruleTestUrl" type="text" placeholder="https://example.com/page" size="48" />
+            <button id="ruleTestButton" type="button">Test</button>
+          </div>
+          <p id="ruleTestResult" class="result"></p>
+
+          <h3>Domain Hop Tracker</h3>
+          <p class="subtle">
+            Record the domains a login or payment flow passes through, then add the
+            intermediaries to the container that needs them.
+          </p>
+          <button id="toggleTrackerButton" type="button">Start Tracker</button>
+
+          <dialog id="hopLogModal">
+            <h3>Domain hop recording results</h3>
+            <p class="subtle">
+              Add any intermediary domains to the container of the site that needs them.
+            </p>
+            <ul id="hopLogList" class="hop-list"></ul>
+            <div class="row">
+              <button id="copyHopsButton" type="button">Copy as text</button>
+              <button id="closeModalButton" type="button">Close</button>
+            </div>
+          </dialog>
+        </section>
+
+        <!-- ------------------------------------------------------------- -->
+        <section id="tabAbout" class="tab" hidden>
+          <h2>About</h2>
+          <p>
+            <strong>Container Cookies Manager</strong> version <span id="aboutVersion"></span>.
+            It assigns domains to Firefox containers and removes the cookies that no container
+            is configured to keep.
+          </p>
+
+          <h3>Built from two other add-ons</h3>
+          <p>
+            The container assignment, the pattern syntax, the rule tester and the domain hop
+            tracker come from
+            <a href="https://github.com/Shajirr/FF-Auto-Containers">FF-Auto-Containers</a> by
+            shajirr, licensed GPL-3.0. The cookie cleanup engine, its settings and the popup
+            layout come from
+            <a href="https://github.com/Cookie-AutoDelete/Cookie-AutoDelete">Cookie AutoDelete</a>
+            by Kenny Do and the CAD Team, licensed MIT. Thanks to both.
+          </p>
+
+          <h3>Licence</h3>
+          <p>
+            This add-on is free software under version 3 of the
+            <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU General Public License</a>,
+            because it includes GPL-3.0 code. Cookie AutoDelete's MIT notice is kept in
+            <code>LICENSE.Cookie-AutoDelete</code> and in the headers of the files derived from
+            it. The bundled Public Suffix List is published under the
+            <a href="https://mozilla.org/MPL/2.0/">Mozilla Public License 2.0</a>.
+          </p>
+          <p class="subtle">
+            It comes with absolutely no warranty, to the extent permitted by law.
+          </p>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="options.js"></script>
+  </body>
+</html>
