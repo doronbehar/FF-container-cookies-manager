@@ -69,6 +69,25 @@ const KEY_SETTINGS = 'settings';
 const KEY_CONTAINERS = 'containers';
 const MIRROR_KEY = 'configMirror';
 
+/**
+ * Drop container entries that say nothing: no domains, and not keeping cookies.  Such an entry
+ * is indistinguishable from having no entry at all - both mean nothing opens there and its
+ * cookies are cleaned - so keeping it would only spend sync quota and leave the Containers tab
+ * showing a configured container that configures nothing.
+ *
+ * An entry with no domains but keeping cookies is NOT empty in this sense: it says "keep
+ * everything that ends up in this container", which is a real instruction for a container you
+ * only ever open by hand.
+ */
+export function pruneEmptyContainers(config) {
+  const containers = {};
+  for (const [name, entry] of Object.entries(config.containers ?? {})) {
+    const saysNothing = (entry.domains ?? []).length === 0 && entry.keepCookies === false;
+    if (!saysNothing) containers[name] = entry;
+  }
+  return { ...config, containers };
+}
+
 /** A configuration with nothing in it. */
 export function emptyConfig() {
   return { containers: {}, keepOutsideContainers: [] };

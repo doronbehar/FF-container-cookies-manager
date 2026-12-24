@@ -21,7 +21,13 @@ import * as hops from './hops.js';
 import { getDuplicateNames, isInert, watchContainers } from './containers.js';
 import { clearTabHistory, synchronizedUpdateHistory } from './tabHistory.js';
 import { ensureReady, reloadContainers, updateConfig, updateSettings, watchStorage } from './state.js';
-import { SYNC_QUOTA, configToItems, patternOwner, quotaUsage } from '../shared/config.js';
+import {
+  SYNC_QUOTA,
+  configToItems,
+  patternOwner,
+  pruneEmptyContainers,
+  quotaUsage,
+} from '../shared/config.js';
 import { candidatePatterns, rulesAffectingSite } from '../shared/describe.js';
 
 const logDebug = createLogger('Background');
@@ -246,7 +252,9 @@ browser.runtime.onMessage.addListener(async (message) => {
 
 /** Persist a configuration edited in the options page, then refresh the badge. */
 async function saveConfigFromUi(config) {
-  const { written, removed } = await updateConfig(config);
+  // Emptying a container's list in the settings page is how a container is taken out of the
+  // configuration, now that there is no button for it, so the entry it leaves behind goes too
+  const { written, removed } = await updateConfig(pruneEmptyContainers(config));
   await refreshBadge();
   // The config itself is not sent back: the page already has it, and it is the largest thing
   // in the message

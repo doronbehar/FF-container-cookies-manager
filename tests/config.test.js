@@ -25,6 +25,7 @@ import {
   itemsToConfig,
   parseDomains,
   parseKeepList,
+  pruneEmptyContainers,
   patternOwner,
   serializeKeepList,
   quotaUsage,
@@ -331,5 +332,70 @@ describe('reading a configuration written under the older shape', () => {
     assert.equal(rewritten.containers.some((entry) => entry.name === 'Default'), false);
     assert.equal(typeof rewritten.k_0, 'string');
     assert.deepEqual(itemsToConfig(rewritten).config, config);
+  });
+});
+
+// Clearing a container's box in the settings page is how a container leaves the configuration,
+// now that there is no button for it.  What it leaves behind has to go too - but only when it
+// genuinely says nothing.
+describe('pruneEmptyContainers', () => {
+  test('an entry with no domains and no kept cookies is dropped', () => {
+    const config = {
+      containers: {
+        Google: { keepCookies: true, domains: ['*.google.com'] },
+        Throwaway: { keepCookies: false, domains: [] },
+      },
+      keepOutsideContainers: [],
+    };
+    assert.deepEqual(Object.keys(pruneEmptyContainers(config).containers), ['Google']);
+  });
+
+  // "Keep everything that ends up here" is a real instruction, not an empty entry
+  test('an entry with no domains but keeping cookies is left alone', () => {
+    const config = {
+      containers: { Manual: { keepCookies: true, domains: [] } },
+      keepOutsideContainers: [],
+    };
+    assert.deepEqual(pruneEmptyContainers(config).containers, {
+      Manual: { keepCookies: true, domains: [] },
+    });
+  });
+
+  test('entries with domains are left alone whichever way the switch is set', () => {
+    const config = {
+      containers: {
+        Keep: { keepCookies: true, domains: ['a.test'] },
+        Clean: { keepCookies: false, domains: ['b.test'] },
+      },
+      keepOutsideContainers: [],
+    };
+    assert.deepEqual(pruneEmptyContainers(config).containers, config.containers);
+  });
+
+  test('the keep-list is untouched, and the input is not modified', () => {
+    const config = {
+      containers: { Gone: { keepCookies: false, domains: [] } },
+      keepOutsideContainers: ['*.archlinux.org'],
+    };
+    const snapshot = JSON.stringify(config);
+    const pruned = pruneEmptyContainers(config);
+
+    assert.deepEqual(pruned.keepOutsideContainers, ['*.archlinux.org']);
+    assert.equal(JSON.stringify(config), snapshot);
+  });
+
+  // A pruned entry and no entry at all must mean the same thing to the cleanup engine
+  test('pruning does not change what the configuration does', () => {
+    const withEmpty = {
+      containers: { Throwaway: { keepCookies: false, domains: [] } },
+      keepOutsideContainers: [],
+    };
+    const before = compileConfig(withEmpty);
+    const after = compileConfig(pruneEmptyContainers(withEmpty));
+
+    assert.deepEqual(before.rules, after.rules);
+    // Both say the same thing about that container: nothing is kept there
+    assert.equal(before.keep.get('Throwaway').mode, KeepMode.NONE);
+    assert.equal(after.keep.get('Throwaway'), undefined);
   });
 });

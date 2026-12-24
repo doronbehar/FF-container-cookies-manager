@@ -88,9 +88,6 @@
   "domainsLabel": {
     "message": "Domains, one pattern per line"
   },
-  "removeContainer": {
-    "message": "Clear rules"
-  },
   "defaultContainerName": {
     "message": "Default (no container)"
   },

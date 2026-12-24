@@ -197,17 +197,6 @@ function containerCard(name, configured, { existsInFirefox }) {
   );
   head.append(keepLabel);
 
-  if (isConfigured) {
-    const remove = document.createElement('button');
-    remove.type = 'button';
-    remove.dataset.removeContainer = name;
-    remove.textContent = 'Clear rules';
-    remove.title =
-      'Removes this container from the configuration, so nothing opens in it and its ' +
-      'cookies are cleaned. The container itself stays in Firefox.';
-    head.append(remove);
-  }
-
   card.append(head);
 
   if (!existsInFirefox) {
@@ -215,7 +204,7 @@ function containerCard(name, configured, { existsInFirefox }) {
     note.className = 'subtle';
     note.textContent =
       'No container in Firefox has this name. It will be created the first time a rule for it ' +
-      'matches, but if the name is a leftover, clear its rules instead.';
+      'matches; if the name is a leftover, empty the list below and the entry goes away.';
     card.append(note);
   } else if (!isConfigured) {
     const note = document.createElement('p');
@@ -426,24 +415,6 @@ function initContainerEditor() {
         ? 'Every cookie in this container is kept'
         : 'Every cookie in this container is cleaned',
     );
-  });
-
-  dom.containerList.addEventListener('click', async (event) => {
-    const button = event.target.closest('[data-remove-container]');
-    if (!button) return;
-    const name = button.dataset.removeContainer;
-    const count = state.config.containers[name]?.domains.length ?? 0;
-    const confirmed = window.confirm(
-      `Clear "${name}" and its ${count} pattern${count === 1 ? '' : 's'} from the configuration?\n\n` +
-        'The container itself stays in Firefox, but nothing will open in it and its cookies ' +
-        'will be cleaned.',
-    );
-    if (!confirmed) return;
-
-    const next = structuredClone(state.config);
-    delete next.containers[name];
-    await send({ action: 'saveConfig', config: next });
-    await refresh();
   });
 
   dom.copyPrefsUrl.addEventListener('click', async () => {
