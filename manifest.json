@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "default_locale": "en",
   "name": "Container Cookies Manager",
-  "version": "0.2.0",
+  "version": "0.2.2",
   "description": "Opens domains in the container you assign them to, and cleans cookies outside the containers that keep them.",
   "homepage_url": "https://github.com/doronbehar/FF-container-cookies-manager",
   "browser_specific_settings": {
