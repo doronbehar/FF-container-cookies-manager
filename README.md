@@ -82,6 +82,9 @@ The container assignment, pattern syntax, rule tester and domain hop tracker are
 MIT code can be combined into a GPL-3.0 work, so the combination is GPL-3.0.
 The bundled Public Suffix List is published under the [MPL 2.0](https://mozilla.org/MPL/2.0/).
 
-Thanks to both projects.
+The icon is ["Gift present cookie bow" by Iconixar](https://icon-icons.com/icon/gift-present-cookie-bow/112625), from [Icon-Icons.com](https://icon-icons.com/authors/664-iconixar), licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+It is unchanged but for a `width` and `height` on the root element.
+
+Thanks to both projects, and to Iconixar for the icon.
 
 [^ffac-duplicates]: FF-Auto-Containers silently picks the first match instead; this is deliberately stricter.
