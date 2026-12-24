@@ -16,6 +16,10 @@ const notPartOfTheAddon = [
   '*.md',
   // Metadata for the AMO listing, passed to `web-ext sign --amo-metadata`, not shipped
   'amo-metadata.json',
+  // Renderings of icons/icon.svg for the listing's icon, which addons.mozilla.org takes from
+  // a PNG or JPEG uploaded in the Developer Hub rather than from the manifest.  The add-on
+  // references only the SVG, so these would be dead weight in the package.
+  'icons/*.png',
 ];
 
 export default {
