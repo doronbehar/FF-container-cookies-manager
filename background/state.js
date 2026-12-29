@@ -36,6 +36,17 @@ async function load() {
 }
 
 /**
+ * The state if it is already in memory, or null.  For callers that cannot await: the console
+ * helpers build a one-line "copy(ccm.config())" out of this, and an expression containing
+ * "await" is wrapped by the devtools console in a way that puts its copy() helper out of
+ * scope.  Null while a write is in flight, so it can never hand back a configuration that is
+ * halfway through being replaced.  Everything else should use ensureReady().
+ */
+export function peek() {
+  return writing ? null : cache;
+}
+
+/**
  * The state without waiting for a write to finish.  Only a write itself may use this: it is
  * how the write reads what it is about to change without waiting on its own barrier.
  */

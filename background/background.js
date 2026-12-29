@@ -21,6 +21,7 @@ import * as hops from './hops.js';
 import { getDuplicateNames, isInert, watchContainers } from './containers.js';
 import { clearTabHistory, synchronizedUpdateHistory } from './tabHistory.js';
 import { ensureReady, reloadContainers, updateConfig, updateSettings, watchStorage } from './state.js';
+import { installConsoleApi } from './devtools.js';
 import {
   SYNC_QUOTA,
   configToItems,
@@ -343,6 +344,9 @@ async function getPopupState() {
     siteRules: domain ? rulesAffectingSite(url, config) : [],
   };
 }
+
+// ccm.* in the background page's own console: see background/devtools.js
+installConsoleApi();
 
 // A line at startup, so a user looking at the add-on's console can see the event page woke up
 // and which listeners it brought with it.  console.debug is hidden unless debug levels are
