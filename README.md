@@ -1,5 +1,7 @@
 # Container Cookies Manager
 
+[![Get the add-on](assets/banner.svg)](https://addons.mozilla.org/en-US/firefox/addon/container-cookies-manager/)
+
 A Firefox extension that does two jobs from one configuration: it opens each domain in the container you assign it to, and it removes the cookies no container is set to keep.
 
 It replaces [FF-Auto-Containers][ffac] and [Cookie AutoDelete][cad] working side by side, which means maintaining two overlapping domain lists.
@@ -84,6 +86,8 @@ The bundled Public Suffix List is published under the [MPL 2.0](https://mozilla.
 
 The icon is ["Gift present cookie bow" by Iconixar](https://icon-icons.com/icon/gift-present-cookie-bow/112625), from [Icon-Icons.com](https://icon-icons.com/authors/664-iconixar), licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 It is unchanged but for a `width` and `height` on the root element.
+
+The *Get the Add-on* badge at the top of this file is Mozilla's, taken from [iconlogovector.com](https://iconlogovector.com/logo/firefox-browser-add-ons) and cut down to the dark badge alone; Firefox and the Firefox logo are trademarks of the Mozilla Foundation.
 
 Thanks to both projects, and to Iconixar for the icon.
 
